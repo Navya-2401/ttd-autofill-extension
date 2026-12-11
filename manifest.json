@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "My Autofill",
+  "version": "5.1",
+  "description": "Personal autofill for up to 6 people: name, age, gender, photo ID type and number (uses real, trusted input).",
+  "permissions": ["storage", "activeTab", "debugger"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "My Autofill" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
